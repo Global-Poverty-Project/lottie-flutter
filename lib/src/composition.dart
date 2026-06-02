@@ -82,7 +82,10 @@ class LottieComposition {
       var composition = parseJsonBytes(jsonFile.content);
 
       for (var image in composition.images.values) {
-        var imagePath = p.posix.join(image.dirName, image.fileName);
+        var imagePath = p.posix.join(
+          image.dirName.replaceFirst('/', ''),
+          image.fileName,
+        );
         var found = archive.files.firstWhereOrNull(
           (f) => f.name.toLowerCase() == imagePath.toLowerCase(),
         );
